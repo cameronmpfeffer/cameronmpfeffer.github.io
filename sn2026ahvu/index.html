@@ -20,6 +20,9 @@
   :focus-visible { outline: 2px solid var(--strong); outline-offset: 1px; }
 
   #panel { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px 16px 24px; }
+  .home { display: inline-block; margin: 0 0 12px; padding: 4px 9px; background: var(--raised); border: 1px solid var(--line);
+          border-radius: 4px; color: var(--text); font-size: 12px; text-decoration: none; }
+  .home:hover { border-color: #666; color: var(--strong); }
   #panel h1 { font-size: 17px; font-weight: 600; margin: 0; color: var(--strong); letter-spacing: 0.01em; }
   #panel .coords { color: var(--muted); margin: 2px 0 10px; }
   section { border-top: 1px solid var(--line); padding: 12px 0 14px; }
@@ -100,6 +103,7 @@
 </head>
 <body>
 <aside id="panel">
+  <a class="home" href="../">&larr; Home</a>
   <h1 id="title"></h1>
   <div class="coords" id="tcoords"></div>
   <p class="note lead" id="lead"></p>
