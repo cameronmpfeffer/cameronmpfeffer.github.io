@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roman viewer</title>
 <style>
-  /* Neutral greys only: a tinted interface would bias how the colours of the image read. */
+  /* Neutral grays only: a tinted interface would bias how the colors of the image read. */
   :root {
     --panel: #1e1e1e; --raised: #2a2a2a; --line: #383838;
     --text: #dcdcdc; --muted: #8f8f8f; --strong: #f4f4f4;
@@ -106,14 +106,14 @@
 
   <section>
     <h2>Rendering</h2>
-    <div class="seg" id="lookSeg" role="group" aria-label="Colour mode"></div>
+    <div class="seg" id="lookSeg" role="group" aria-label="Color mode"></div>
     <div id="tcPanel">
       <div class="subrow gap" id="bbRow"><span>Blackbody fitted to</span><div class="seg small" id="bbSeg" role="group" aria-label="Bands of the blackbody fit"></div></div>
-      <label class="check gap"><input type="checkbox" id="grey"> Luminance only (grey)</label>
+      <label class="check gap"><input type="checkbox" id="gray"> Luminance only (gray)</label>
       <div class="btnrow gap" id="presets"></div>
       <div class="seg gap" id="stretch" role="group" aria-label="Tone curve">
         <button data-v="log">Logarithmic</button><button data-v="asinh">Arcsinh</button>
-        <button data-v="hdr" title="The arcsinh curve after compressing the bright large-scale light, so structure in the nucleus and other burnt-out cores shows; light below the knee is unchanged.">HDR</button>
+        <button data-v="hdr" title="The arcsinh curve after compressing the bright large-scale light, so structure in the nucleus and other burned-out cores shows; light below the knee is unchanged.">HDR</button>
       </div>
       <div class="gap">
         <div class="slider" data-help="The luminance drawn as pure black, in units of the sky noise σ. At 0σ the sky level itself is black, so the sky&#x27;s noise shows as faint grain. Raising it darkens the sky and hides that noise.">
@@ -141,20 +141,20 @@
         </div>
       </div>
       <div class="gap">
-        <div class="slider" id="satRow" data-help="How strongly colors are pushed away from grey. 0 is greyscale, 1 is the fitted color, and 2 doubles it. Colors that would fall outside what a screen can show are pulled back toward grey without changing their brightness, and the brightest cores still fade to white.">
+        <div class="slider" id="satRow" data-help="How strongly colors are pushed away from gray. 0 is grayscale, 1 is the fitted color, and 2 doubles it. Colors that would fall outside what a screen can show are pulled back toward gray without changing their brightness, and the brightest cores still fade to white.">
           <span>Saturation</span><input type="range" id="sat" min="0" max="2" step="0.01" aria-label="Saturation"><output id="satOut"></output>
         </div>
-        <div class="slider" id="fadeRow" data-help="Keeps faint, noisy pixels grey. Color starts at the black point and reaches full strength this far above it. The unit here is the scatter of the whole image, not the sky σ. A larger value keeps more of the faint outskirts grey; a smaller one lets color reach fainter light, along with its noise.">
-          <span>Colour fade</span><input type="range" id="fade" min="0" max="1000" step="1" aria-label="Colour fade"><output id="fadeOut"></output>
+        <div class="slider" id="fadeRow" data-help="Keeps faint, noisy pixels gray. Color starts at the black point and reaches full strength this far above it. The unit here is the scatter of the whole image, not the sky σ. A larger value keeps more of the faint outskirts gray; a smaller one lets color reach fainter light, along with its noise.">
+          <span>Color fade</span><input type="range" id="fade" min="0" max="1000" step="1" aria-label="Color fade"><output id="fadeOut"></output>
         </div>
       </div>
       <label class="check gap" id="nrLabel"><input type="checkbox" id="nr"> <span id="nrText">Noise reduction</span></label>
       <div class="btnrow gap">
-        <button id="reset" title="Return every setting (colour mode, tone curves, colour, noise reduction, view options and SN crosshair) to the defaults: HDR on the F062 + F087 blackbody fit.">Reset to Default</button>
+        <button id="reset" title="Return every setting (color mode, tone curves, color, noise reduction, view options and SN crosshair) to the defaults: HDR on the F062 + F087 blackbody fit.">Reset to Default</button>
       </div>
     </div>
     <div id="bandPanel" hidden>
-      <p class="note gap">Tick a filter, then pick the colour it is drawn in. Orange and azure each put half their light in green; rainbow spreads the filters from blue to red by wavelength. Either way, filters at the same brightness add up to white.</p>
+      <p class="note gap">Check a filter, then pick the color it is drawn in. Orange and azure each put half their light in green; rainbow spreads the filters from blue to red by wavelength. Either way, filters at the same brightness add up to white.</p>
       <div class="btnrow" id="bpresets"></div>
       <div id="bandList" class="gap"></div>
       <div class="seg gap" id="bstretch" role="group" aria-label="Stretch for the filters">
@@ -163,11 +163,11 @@
       <div class="slider gap" title="How strongly faint pixels are boosted relative to bright ones. Has no effect on a linear stretch.">
         <span>Boost</span><input type="range" id="bstr" min="0" max="1000" step="1" aria-label="Stretch strength"><output id="bstrOut"></output>
       </div>
-      <label class="check" title="Moving one filter's slider moves the others: black points shift together and white points scale by the same factor, so the colour balance is kept.">
+      <label class="check" title="Moving one filter's slider moves the others: black points shift together and white points scale by the same factor, so the color balance is kept.">
         <input type="checkbox" id="blink"> Move all filters' sliders together
       </label>
       <div class="btnrow gap">
-        <button id="bmatch" title="Give every filter the same white point in microJansky, so the colours follow the real flux ratios.">Match white points</button>
+        <button id="bmatch" title="Give every filter the same white point in microJansky, so the colors follow the real flux ratios.">Match white points</button>
         <button id="breset" title="Return the filters' black and white points, stretch and boost to their starting values.">Reset scaling</button>
       </div>
       <p class="note gap" id="bandNote"></p>
@@ -180,12 +180,12 @@
     <label class="check"><input type="checkbox" id="marker"> Mark the SN</label>
     <div class="mkopts" id="mkOpts">
       <label class="check"><input type="checkbox" id="mkname"> Show the SN's name</label>
-      <div class="subrow"><span>Crosshair colour</span><span class="swatches" id="mkSw" role="group" aria-label="Crosshair colour"></span>
-        <input type="color" id="mkColor" title="Any other colour" aria-label="Any other crosshair colour"></div>
+      <div class="subrow"><span>Crosshair color</span><span class="swatches" id="mkSw" role="group" aria-label="Crosshair color"></span>
+        <input type="color" id="mkColor" title="Any other color" aria-label="Any other crosshair color"></div>
     </div>
     <label class="check"><input type="checkbox" id="furn"> Show scale bar and compass</label>
     <div class="btnrow gap">
-      <button id="centre">Centre on SN</button>
+      <button id="center">Center on SN</button>
       <button id="fit">Fit whole field</button>
       <button id="native" title="One image pixel per screen pixel.">1:1 pixels</button>
       <button id="png" title="Save the part of the image in view at full resolution: one master pixel per PNG pixel, whatever the zoom. Overlays that are on are drawn as they look at 1:1.">Save PNG</button>
@@ -219,7 +219,7 @@ const ENC = META.enc, T = META.target, WCS = META.wcs;
 const IW = META.w, IH = META.h;
 const STORE_KEY = 'roman-viewer:' + META.stem + ':v2';
 
-/* ---------- colour modes (one per master) ---------- */
+/* ---------- color modes (one per master) ---------- */
 const LOOKS = META.looks, LOOK = Object.fromEntries(LOOKS.map(L => [L.id, L]));
 const BBS = LOOKS.filter(L => L.kind === 'bb'), MODEL = LOOKS.find(L => L.kind === 'sps');
 const G = Object.fromEntries(LOOKS.map(L => [L.id, { status: 'idle', tex: {}, Q: null, C: null, TPL: null, MASK: null }]));
@@ -239,7 +239,7 @@ const HDR_RANGE = { knee: [0.02, 1], detail: [0, 4], strength: [0, 1], radius: [
 const FADE = { lo: 0.5, hi: 100 };
 const P_LO = Math.log10(20), P_HI = -4;          // white slider: log10(100 - percentile), 80 % to 99.9999 %
 const S = {
-  look: LOOKS[0].id, cur: LOOKS[0].id, bb: (BBS[0] || LOOKS[0]).id, grey: false,
+  look: LOOKS[0].id, cur: LOOKS[0].id, bb: (BBS[0] || LOOKS[0]).id, gray: false,
   mode: 'log', p: null, sat: LOOKS[0].render.sat, fade: LOOKS[0].render.fade, nr: true, smooth: false, marker: true, furn: true,
   b: { stretch: 'asinh', str: 100, link: true },             // filter mode: shared stretch
 };
@@ -253,24 +253,24 @@ const pngDefaults = mode => { const d = RRm(mode), o = { black: d.black, white: 
 // The defaults: what the page opens with (until a reader's own settings are remembered) and what
 // Reset to Default returns to. HDR on the F062 + F087 blackbody fit; the SN crosshair black, south
 // and west of the SN, as roman_true.py --mark-sn draws it.
-const START = { look: 'bb2', mode: 'hdr', sat: 2, fade: 15.4, nr: false, grey: false, smooth: false, marker: false, furn: true,
+const START = { look: 'bb2', mode: 'hdr', sat: 2, fade: 15.4, nr: false, gray: false, smooth: false, marker: false, furn: true,
                 hdr: { black: 0, white: 99.9, curve: 22, knee: 0.02, detail: 3.9, strength: 1, radius: 4.07 },
                 mk: { color: '#000000', name: true } };
 const MARK = { gap: 14, len: 4.5 };                // SN crosshair, arcsec
 const MK_COLORS = [['#000000', 'Black'], ['#ffffff', 'White'], ['#ff3b30', 'Red'], ['#ffd60a', 'Yellow'], ['#32d7ff', 'Cyan'], ['#34c759', 'Green']];
 // a tone curve's default settings: the PNGs' for log and arcsinh, the defaults above for HDR
 const defaultsFor = mode => mode === 'hdr' ? { ...pngDefaults('hdr'), ...START.hdr } : pngDefaults(mode);
-const colourDefaults = mode => mode === 'hdr' ? { sat: START.sat, fade: START.fade, nr: START.nr && nrOK, grey: START.grey }
-                                             : { sat: RR().sat, fade: RR().fade, nr: nrOK, grey: false };
+const colourDefaults = mode => mode === 'hdr' ? { sat: START.sat, fade: START.fade, nr: START.nr && nrOK, gray: START.gray }
+                                             : { sat: RR().sat, fade: RR().fade, nr: nrOK, gray: false };
 function applyStart() {
   if (START.look in LOOK) { S.look = S.cur = START.look; if (LOOK[START.look].kind === 'bb') S.bb = START.look; }
   S.p = { log: defaultsFor('log'), asinh: defaultsFor('asinh'), hdr: defaultsFor('hdr') };
-  for (const k of ['mode', 'sat', 'fade', 'nr', 'grey', 'smooth', 'marker', 'furn']) S[k] = START[k];
+  for (const k of ['mode', 'sat', 'fade', 'nr', 'gray', 'smooth', 'marker', 'furn']) S[k] = START[k];
   S.mk = { ...START.mk };
 }
 applyStart();
 
-// Filter mode: each filter's calibrated image (microJy / px) drawn in one colour, the colours added.
+// Filter mode: each filter's calibrated image (microJy / px) drawn in one color, the colors added.
 const BANDS = META.bands || [];
 const byWave = [...BANDS].sort((a, b) => a.edges[0] - b.edges[0]);
 const BCHAN = { R: [1, 0, 0], G: [0, 1, 0], B: [0, 0, 1], O: [1, 0.5, 0], A: [0, 0.5, 1], W: [1, 1, 1] };
@@ -293,7 +293,7 @@ const PRESETS = [
 ].filter(([, set]) => Object.keys(set).length && Object.keys(set).every(id => BANDS.some(m => m.id === id)));
 const firstSet = PRESETS.length ? PRESETS[0][1] : Object.fromEntries(byWave.slice(0, 1).map(m => [m.id, 'W']));
 const bl = BANDS.map(m => ({ m, on: m.id in firstSet, chan: firstSet[m.id] || 'W', lo: BDEF.lo, hi: m.hi, status: 'idle', tex: null, q: null, ui: {} }));
-const view = { cx: IW / 2, cy: IH / 2, s: 4 };   // image pixel at the stage centre (x right, y down); image px per CSS px
+const view = { cx: IW / 2, cy: IH / 2, s: 4 };   // image pixel at the stage center (x right, y down); image px per CSS px
 let viewRestored = false, glOK = false, nrOK = false;
 
 function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
@@ -449,7 +449,7 @@ void main(){
     // out of gamut: desaturate at constant luminance until just inside
     float lo = min(min(min(ratio.r, ratio.g), ratio.b), 0.0);
     ratio = 1.0 + (ratio - 1.0) / (1.0 - lo);
-    // highlights: towards white at constant luminance, so bright cores burn out smoothly
+    // highlights: toward white at constant luminance, so bright cores burn out smoothly
     float hi = max(max(ratio.r, ratio.g), ratio.b);
     float room = 1.0 / max(yl, 1e-6) - 1.0;
     ratio = 1.0 + (ratio - 1.0) * clamp(room / max(hi - 1.0, 1e-6), 0.0, 1.0);
@@ -458,7 +458,7 @@ void main(){
   c = c + (1.0 - c) * m.g;                                   // saturated holes burn to white
   o = vec4(vec3(enc(c.r), enc(c.g), enc(c.b)) * min(m.r * (255.0 / 254.0), 1.0), 1.0);
 }`;
-// one filter, added into the frame in its colour
+// one filter, added into the frame in its color
 const FS_BAND = `#version 300 es
 precision highp float; precision highp sampler2D;
 uniform sampler2D uB, uM;
@@ -642,7 +642,7 @@ function hdrInitGL() {
   baseProg = compile(FS_BASE, ['uSrc','uL','uR','uSrcY0','uLY0','uH','uLk'], BU2);
   tileProg = compile(FS_TILE, ['uSrc','uT'], TU);
 }
-function hdrPrep(g) {                            // per colour mode: footprint size, output texture
+function hdrPrep(g) {                            // per color mode: footprint size, output texture
   if (g.hdr) return g.hdr;
   let nOk = 0; const M = g.MASK; for (let i = 0, n = IW * IH; i < n; i++) if (M[i] === 255) nOk++;
   g.tex.G = newTex(gl.RG16F, IW, IH, gl.RG, gl.HALF_FLOAT, null, false);
@@ -734,7 +734,7 @@ function hdrGainAt(g, x, y) {                    // the gain at one pixel, for t
   return v[0] > 0 ? Math.exp(a * v[0] + b * v[1]) : 1;
 }
 
-// a colour mode's data: luminance, colour, mask (and template ids), read when the mode is first shown
+// a color mode's data: luminance, color, mask (and template ids), read when the mode is first shown
 function loadLook(id) {
   const L = LOOK[id], g = G[id];
   if (g.status !== 'idle') return g.promise;
@@ -750,7 +750,7 @@ function loadLook(id) {
     tex.Y = halfTexture(q, hl, L.ts);
     const c = await unpack('col-' + id);
     if (L.kind === 'bb') {                       // temperature index, row deltas mod 256
-      if (c.length !== n) throw new Error('unexpected colour data size');
+      if (c.length !== n) throw new Error('unexpected color data size');
       for (let y = 0; y < IH; y++) { let acc = 0; const o = y * IW; for (let x = 0; x < IW; x++) { acc = (acc + c[o + x]) & 255; c[o + x] = acc; } }
       tex.C = newTex(gl.R8, IW, IH, gl.RED, gl.UNSIGNED_BYTE, c, 'gen');
       const pal = new Float32Array(4 * L.palette.rgb.length);
@@ -758,7 +758,7 @@ function loadLook(id) {
       tex.P = newTex(gl.RGBA32F, L.palette.rgb.length, 1, gl.RGBA, gl.FLOAT, pal, false);
       g.C = c;
     } else {                                     // RGB / Y as red and blue, 16 bits each
-      if (c.length !== 4 * n) throw new Error('unexpected colour data size');
+      if (c.length !== 4 * n) throw new Error('unexpected color data size');
       const ch = L.chroma, rg = new Uint16Array(2 * n), lut = [0, 1].map(k => { const t = new Uint16Array(65536);
         for (let i = 0; i < 65536; i++) t[i] = toHalf(ch.lo[k] + i / 65535 * (ch.hi[k] - ch.lo[k])); return t; });
       for (let i = 0; i < n; i++) { rg[2 * i] = lut[0][c[i] | (c[n + i] << 8)]; rg[2 * i + 1] = lut[1][c[2 * n + i] | (c[3 * n + i] << 8)]; }
@@ -779,13 +779,13 @@ function loadLook(id) {
      .finally(() => { setBusy('look-' + id, null); syncAll(); requestDraw(); updateReadout(); });
   return g.promise;
 }
-function freeLook(id) {                          // only the colour mode on show stays in memory
+function freeLook(id) {                          // only the color mode on show stays in memory
   const g = G[id]; if (g.status !== 'ready') return;
   if (g.hdr) gl.deleteFramebuffer(g.hdr.fb);
   for (const t of new Set(Object.values(g.tex))) if (t) gl.deleteTexture(t);
   Object.assign(g, { status: 'idle', tex: {}, Q: null, C: null, TPL: null, MASK: null, hdr: null, promise: null });
 }
-function showLook(id) {                          // switch the colour mode; the filters mode keeps the last one for its mask
+function showLook(id) {                          // switch the color mode; the filters mode keeps the last one for its mask
   if (id === 'bands') { S.look = 'bands'; loadBands(); }
   else { S.look = id; S.cur = id; if (LOOK[id].kind === 'bb') S.bb = id;
     for (const k in G) if (k !== id) freeLook(k);
@@ -834,7 +834,7 @@ function draw() {
   drawOverlay(c, stage.clientWidth, stage.clientHeight, view, dpr);
 }
 // one GL pass into the bound framebuffer: W x H device pixels, image pixel (cx, cy) at the
-// centre, `scale` image pixels per device pixel
+// center, `scale` image pixels per device pixel
 function render(W, H, cx, cy, scale) {
   gl.viewport(0, 0, W, H);
   gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -857,7 +857,7 @@ function render(W, H, cx, cy, scale) {
   gl.uniform1f(U.uCurve, p.curve); gl.uniform1f(U.uNRsnr, L.render.nrSnr);
   gl.uniform1f(U.uSat, S.sat); gl.uniform1f(U.uFade, S.fade); gl.uniform1f(U.uSigS, st.sigS);
   gl.uniform3fv(U.uLw, L.chroma ? L.chroma.lumW : [0.2126, 0.7152, 0.0722]);
-  gl.uniform1i(U.uMode, S.mode === 'log' ? 0 : 1); gl.uniform1i(U.uHDR, st.hdr && tx.G ? 1 : 0); gl.uniform1f(U.uHa, ha); gl.uniform1f(U.uHb, hb); gl.uniform1i(U.uColour, S.grey ? 0 : 1);
+  gl.uniform1i(U.uMode, S.mode === 'log' ? 0 : 1); gl.uniform1i(U.uHDR, st.hdr && tx.G ? 1 : 0); gl.uniform1f(U.uHa, ha); gl.uniform1f(U.uHb, hb); gl.uniform1i(U.uColour, S.gray ? 0 : 1);
   gl.uniform1i(U.uNR, st.nr ? 1 : 0); gl.uniform1i(U.uNT, L.palette ? L.palette.rgb.length : 1); gl.uniform1i(U.uKind, L.kind === 'bb' ? 0 : 1);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -865,7 +865,7 @@ function drawBands(W, H, cx, cy, scale) {
   const shown = bl.filter(L => L.on && L.tex);
   if (!shown.length || !bandProg) return;
   gl.useProgram(bandProg);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);           // the filters' colours add
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);           // the filters' colors add
   const mag = S.smooth ? gl.LINEAR : gl.NEAREST, g = G[S.cur];
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, g.status === 'ready' ? g.tex.M : plainMask);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, mag);
@@ -886,7 +886,7 @@ function notice(msg, error) { const n = $('notice'); n.textContent = msg; n.data
 /* ---------- overlay: SN ticks, scale bar, compass ---------- */
 const screenToPix = (mx, my) => [view.cx + (mx - stage.clientWidth / 2) * view.s, view.cy + (my - stage.clientHeight / 2) * view.s];
 // overlays on a 2D context: the frame is W x H units of k device pixels, with image pixel
-// (v.cx, v.cy) at its centre and v.s image pixels per unit
+// (v.cx, v.cy) at its center and v.s image pixels per unit
 function drawOverlay(c, W, H, v, k) {
   c.setTransform(k, 0, 0, k, 0, 0);
   const pixToScreen = (x, y) => [W / 2 + (x - v.cx) / v.s, H / 2 + (y - v.cy) / v.s];
@@ -981,13 +981,13 @@ function updateReadout(mx, my) {
         if (L.kind === 'bb') {
           const P = L.palette, k = g.C[i], t = P.temps[k];
           const tt = k === P.neutral ? fmtK(t) + ' (neutral: fitted there, or too faint to fit)' : k === 0 ? '≤ ' + fmtK(t) : k === P.temps.length - 1 ? '≥ ' + fmtK(t) : fmtK(t);
-          html += span('Blackbody', tt, 'Temperature of the blackbody whose ' + fitBands(L) + ' fluxes best match this pixel (fitted on lightly smoothed images); it sets the colour.', 4);
+          html += span('Blackbody', tt, 'Temperature of the blackbody whose ' + fitBands(L) + ' fluxes best match this pixel (fitted on lightly smoothed images); it sets the color.', 4);
         } else if (g.TPL) {
           const [age, tau, z, av, teq] = L.templates[g.TPL[i]];
           html += span('Template', 'age 10^' + age.toFixed(1) + ' yr, Z ' + z + ' Z☉, A_V ' + av.toFixed(1),
                        'The stellar-population template that best fits this pixel\'s ' + fitBands(L) + ' fluxes: log age ' + age.toFixed(2) + ', log τ ' + tau.toFixed(1) +
                        ' (e-folding time of star formation, yr), metallicity ' + z + ' Z☉, V-band extinction ' + av.toFixed(2) +
-                       ' mag. Near the SN the SN\'s own light is coloured as a blackbody on top of it.', 4) +
+                       ' mag. Near the SN the SN\'s own light is colored as a blackbody on top of it.', 4) +
                   span('Equivalent T', fmtK(teq), 'The blackbody with the nearest chromaticity to this template.', 6);
         }
       }
@@ -1009,16 +1009,16 @@ function buildPanel() {
   $('lead').textContent = (I.passes.includes(',') ? 'Passes ' + I.passes.replace(',', ' and ') + ' stacked; the SN and its spikes from pass ' + I.snPass + ' alone. ' : 'Pass ' + I.passes + '. ') +
     'Luminance from ' + I.lumBands.join(' and ') + '.';
   const seg = $('lookSeg');
-  if (BBS.length) seg.append(h('button', { textContent: 'Thermal colour', title: 'Each pixel coloured as the blackbody that best fits its fluxes.', onclick: () => showLook(S.bb) }));
-  if (MODEL) seg.append(h('button', { textContent: 'Model colour', title: 'Each pixel coloured as the stellar-population + nebular template that best fits its fluxes.', onclick: () => showLook(MODEL.id) }));
-  if (BANDS.length) seg.append(h('button', { textContent: 'Filters', title: 'Draw each filter in a colour of your choice: ' + BANDS.map(m => m.id).join(', ') + '.', onclick: () => showLook('bands') }));
+  if (BBS.length) seg.append(h('button', { textContent: 'Thermal color', title: 'Each pixel colored as the blackbody that best fits its fluxes.', onclick: () => showLook(S.bb) }));
+  if (MODEL) seg.append(h('button', { textContent: 'Model color', title: 'Each pixel colored as the stellar-population + nebular template that best fits its fluxes.', onclick: () => showLook(MODEL.id) }));
+  if (BANDS.length) seg.append(h('button', { textContent: 'Filters', title: 'Draw each filter in a color of your choice: ' + BANDS.map(m => m.id).join(', ') + '.', onclick: () => showLook('bands') }));
   for (const L of BBS) $('bbSeg').append(h('button', { textContent: L.info.sedBands ? fitBands(L).split(', ').length + ' bands' : fitBands(L).replace(', ', ' + '), dataset: { v: L.id },
     title: fitBands(L), onclick: () => showLook(L.id) }));
   for (const mode of ['log', 'asinh', 'hdr'])
     $('presets').append(h('button', { textContent: mode + ' default', dataset: { v: mode }, onclick: () => {
       S.mode = mode; S.p[mode] = defaultsFor(mode); Object.assign(S, colourDefaults(mode)); syncAll(); changed(); } }));
   for (const b of $('stretch').children) b.onclick = () => { S.mode = b.dataset.v; syncAll(); changed(); };
-  $('grey').onchange = e => { S.grey = e.target.checked; syncAll(); changed(); };
+  $('gray').onchange = e => { S.gray = e.target.checked; syncAll(); changed(); };
   $('black').oninput = e => { S.p[S.mode].black = +e.target.value; syncAll(); changed(); };
   $('white').oninput = e => { S.p[S.mode].white = tToPct(+e.target.value); syncAll(); changed(); };
   $('curve').oninput = e => { const C = CURVE[S.mode]; S.p[S.mode].curve = tLog(+e.target.value, C.lo, C.hi); syncAll(); changed(); };
@@ -1036,7 +1036,7 @@ function buildPanel() {
     onclick: () => { S.mk.color = c; syncAll(); changed(); } }));
   $('mkColor').oninput = e => { S.mk.color = e.target.value.toLowerCase(); syncAll(); changed(); };
   $('mkname').onchange = e => { S.mk.name = e.target.checked; changed(); };
-  $('centre').onclick = () => { view.cx = SN[0]; view.cy = SN[1]; changed(); updateReadout(); };
+  $('center').onclick = () => { view.cx = SN[0]; view.cy = SN[1]; changed(); updateReadout(); };
   $('fit').onclick = () => { fitAll(); changed(); updateReadout(); };
   $('native').onclick = () => { onePixel(); changed(); updateReadout(); };
   $('png').onclick = savePNG;
@@ -1054,16 +1054,16 @@ function syncFacts() {
   if (S.look === 'bands') {
     add('Filters', BANDS.map(m => m.id).join(', '));
   } else {
-    add('Colour', L.label + ', fitted to ' + fitBands(L));
+    add('Color', L.label + ', fitted to ' + fitBands(L));
     if (L.info.snT) add('SN core', fmtK(L.info.snT) + (L.kind === 'bb' ? ' blackbody' : ' equivalent') + ' (pass ' + L.info.snPass + ')');
   }
   $('method').textContent = S.look === 'bands'
-    ? 'Each filter is calibrated, sky-subtracted and destriped, at its own resolution (no PSF matching, so stars can show coloured rims). The filters start with one white point in µJy, so colour follows the flux ratios. For looking, not photometry: values are stored to 0.2 %.'
+    ? 'Each filter is calibrated, sky-subtracted and destriped, at its own resolution (no PSF matching, so stars can show colored rims). The filters start with one white point in µJy, so color follows the flux ratios. For looking, not photometry: values are stored to 0.2 %.'
     : (L.kind === 'bb'
-       ? 'Each pixel takes the colour of the blackbody whose ' + fitBands(L) + ' fluxes best match it (fitted on lightly smoothed images). '
-       : 'Each pixel takes the visible colour of the stellar-population + nebular template (BC03, Cloudy, Calzetti dust) whose ' + fitBands(L) + ' fluxes best match it, with a prior on A_V; the SN\'s own light is coloured as a blackbody. Nothing is observed at 380–480 nm: there the colour is the template\'s. ') +
-      'The tone curve acts on the luminance only, keeping that colour. Colour fades to grey where the signal is lost in the noise, and saturated cores are drawn white. ' +
-      'The log and asinh defaults reproduce the PNGs written with the master. For looking, not photometry: luminance is stored to 0.2 % and noise reduction keeps each pixel\'s own colour.';
+       ? 'Each pixel takes the color of the blackbody whose ' + fitBands(L) + ' fluxes best match it (fitted on lightly smoothed images). '
+       : 'Each pixel takes the visible color of the stellar-population + nebular template (BC03, Cloudy, Calzetti dust) whose ' + fitBands(L) + ' fluxes best match it, with a prior on A_V; the SN\'s own light is colored as a blackbody. Nothing is observed at 380–480 nm: there the color is the template\'s. ') +
+      'The tone curve acts on the luminance only, keeping that color. Color fades to gray where the signal is lost in the noise, and saturated cores are drawn white. ' +
+      'The log and asinh defaults reproduce the PNGs written with the master. For looking, not photometry: luminance is stored to 0.2 % and noise reduction keeps each pixel\'s own color.';
   const st = curState();
   $('nrLabel').title = nrOK ? 'Blend each pixel with a ' + L.render.nrSigma + '-pixel Gaussian blur where the blurred image is within ' + L.render.nrSnr + 'σ of the sky. ' +
     'Bright pixels are untouched. Under it the sky noise drops to ' + L.sigmaNR.toFixed(2) + ' of its raw value.' : '';
@@ -1073,7 +1073,7 @@ function describe(mode) {
   const d = defaultsFor(mode), c = colourDefaults(mode);
   return 'black ' + fmtNum(d.black) + 'σ, white ' + d.white + ' %, ' + (mode === 'log' ? 'a = ' + fmtNum(d.curve) : 'knee ' + fmtNum(d.curve) + 'σ') +
     (mode === 'hdr' ? ', HDR knee ' + d.knee + ', detail ' + d.detail + ', strength ' + d.strength + ', radius ' + d.radius + '″' : '') +
-    ', saturation ' + c.sat + ', colour fade ' + c.fade + ', noise reduction ' + (c.nr ? 'on' : 'off') +
+    ', saturation ' + c.sat + ', color fade ' + c.fade + ', noise reduction ' + (c.nr ? 'on' : 'off') +
     (mode === 'hdr' ? '.' : ' (as the ' + mode + ' PNG written with ' + curLook().file + ').');
 }
 const hdrText = p => 'HDR knee ' + p.knee.toFixed(3) + ', detail ' + p.detail.toFixed(2) + ', strength ' + p.strength.toFixed(2) + ', radius ' + fmtNum(p.radius) + ' arcsec';
@@ -1088,7 +1088,7 @@ function buildBands() {
     const ui = L.ui, id = 'bon-' + L.m.id;
     ui.check = h('input', { type: 'checkbox', id, onchange: e => { L.on = e.target.checked; if (L.on) loadBand(L); syncBands(); changed(); } });
     ui.sw = {};
-    const sws = h('span', { className: 'swatches', role: 'group', ariaLabel: 'Colour for ' + L.m.id });
+    const sws = h('span', { className: 'swatches', role: 'group', ariaLabel: 'Color for ' + L.m.id });
     for (const c of 'RGBOAWS') {
       ui.sw[c] = h('button', { className: 'sw ' + c, title: BCHAN_NAME[c], ariaLabel: BCHAN_NAME[c],
         onclick: () => { L.chan = c; if (!L.on) { L.on = true; loadBand(L); } syncBands(); changed(); } });
@@ -1115,7 +1115,7 @@ function buildBands() {
     syncBands(); changed(); };
   $('breset').onclick = () => { for (const L of bl) { L.lo = BDEF.lo; L.hi = L.m.hi; } S.b.stretch = BDEF.stretch; S.b.str = BDEF.str; syncBands(); changed(); };
   $('bandNote').textContent = 'Each filter is read from ' + META.dataDir + ' the first time it is shown. They start with one white point, ' +
-    fmtNum(bl[0].m.hi * bl[0].m.sigma) + ' µJy per pixel, so colour follows the flux ratios; Match white points restores that after changes.';
+    fmtNum(bl[0].m.hi * bl[0].m.sigma) + ' µJy per pixel, so color follows the flux ratios; Match white points restores that after changes.';
 }
 function setBLo(L, v) { const d = v - L.lo; for (const M of (S.b.link ? bl : [L])) M.lo = clamp(M.lo + d, ...BLO); syncBands(); changed(); }
 function setBHi(L, v) { const f = v / L.hi; for (const M of (S.b.link ? bl : [L])) M.hi = clamp(M.hi * f, ...BHI); syncBands(); changed(); }
@@ -1140,14 +1140,14 @@ function syncAll() {
   const hb = $('stretch').querySelector('[data-v="hdr"]'); hb.disabled = !nrOK;
   if (!nrOK) hb.title = 'HDR needs float render targets, which this browser does not provide.';
   const p = S.p[S.mode], C = CURVE[S.mode], bands = S.look === 'bands', L = curLook();
-  const segKey = bands ? 'Filters' : L.kind === 'bb' ? 'Thermal colour' : 'Model colour';
+  const segKey = bands ? 'Filters' : L.kind === 'bb' ? 'Thermal color' : 'Model color';
   for (const b of $('lookSeg').children) b.setAttribute('aria-pressed', String(b.textContent === segKey));
   $('bbRow').hidden = bands || L.kind !== 'bb' || BBS.length < 2;
   for (const b of $('bbSeg').children) b.setAttribute('aria-pressed', String(b.dataset.v === S.cur));
   $('tcPanel').hidden = bands; $('bandPanel').hidden = !bands;
   syncBands();
   for (const b of $('stretch').children) b.setAttribute('aria-pressed', String(b.dataset.v === S.mode));
-  $('grey').checked = S.grey;
+  $('gray').checked = S.gray;
   $('black').value = p.black; $('blackOut').textContent = p.black.toFixed(1) + 'σ';
   $('white').value = pctToT(p.white); $('whiteOut').textContent = fmtPct(p.white);
   $('curve').value = logT(p.curve, C.lo, C.hi); $('curveOut').textContent = C.fmt(p.curve);
@@ -1161,8 +1161,8 @@ function syncAll() {
   }
   $('sat').value = S.sat; $('satOut').textContent = S.sat.toFixed(2);
   $('fade').value = logT(S.fade, FADE.lo, FADE.hi); $('fadeOut').textContent = fmtNum(S.fade);
-  $('satRow').classList.toggle('off', S.grey); $('fadeRow').classList.toggle('off', S.grey);
-  $('sat').disabled = S.grey; $('fade').disabled = S.grey;
+  $('satRow').classList.toggle('off', S.gray); $('fadeRow').classList.toggle('off', S.gray);
+  $('sat').disabled = S.gray; $('fade').disabled = S.gray;
   $('nr').checked = S.nr && nrOK; $('nr').disabled = !nrOK;
   if (!nrOK) $('nrText').textContent = 'Noise reduction (needs float render targets, not available in this browser)';
   for (const k of ['smooth', 'marker', 'furn']) $(k).checked = S[k];
@@ -1174,7 +1174,7 @@ function syncAll() {
 /* ---------- view ---------- */
 function fitAll() { view.cx = IW / 2 - 0.5; view.cy = IH / 2 - 0.5; view.s = Math.max(IW / stage.clientWidth, IH / stage.clientHeight) * 1.02; }
 function onePixel() {
-  // one image pixel per device pixel, with device-pixel centres on image-pixel centres
+  // one image pixel per device pixel, with device-pixel centers on image-pixel centers
   const dpr = window.devicePixelRatio || 1, Wd = Math.round(stage.clientWidth * dpr), Hd = Math.round(stage.clientHeight * dpr);
   view.s = dpr;                                  // image px per CSS px
   view.cx = Math.round(view.cx - Wd / 2 + 0.5) + Wd / 2 - 0.5;
@@ -1215,7 +1215,7 @@ function renderNative(r) {                     // RGB, top row first, of image p
   const t = newTex(gl.RGBA8, r.w, r.h, gl.RGBA, gl.UNSIGNED_BYTE, null, false), fb = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-  render(r.w, r.h, r.x + r.w / 2 - 0.5, r.y + r.h / 2 - 0.5, 1);   // device pixel centres on image pixel centres
+  render(r.w, r.h, r.x + r.w / 2 - 0.5, r.y + r.h / 2 - 0.5, 1);   // device pixel centers on image pixel centers
   const rgba = new Uint8Array(4 * r.w * r.h);
   gl.readPixels(0, 0, r.w, r.h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); gl.deleteTexture(t);
@@ -1279,15 +1279,15 @@ async function savePNG() {
       Description: (bands
         ? 'filters: ' + bl.filter(B => B.on).map(B => B.m.id + ' ' + BCHAN_NAME[B.chan].split(':')[0].toLowerCase() + ' (black ' + B.lo.toFixed(1) + ' sigma, white ' + fmtNum(B.hi) + ' sigma)').join(', ') +
           ', ' + S.b.stretch + (S.b.stretch === 'linear' ? '' : ' boost ' + fmtNum(S.b.str))
-        : L.label + (S.grey ? ', luminance only' : '') + '; ' + (S.mode === 'log' ? 'log, a ' + fmtNum(p.curve) : 'asinh, knee ' + fmtNum(p.curve) + ' sigma') +
+        : L.label + (S.gray ? ', luminance only' : '') + '; ' + (S.mode === 'log' ? 'log, a ' + fmtNum(p.curve) : 'asinh, knee ' + fmtNum(p.curve) + ' sigma') +
           (S.mode === 'hdr' ? ' on a compressed luminance (' + hdrText(p) + ')' : '') +
           ', black ' + p.black.toFixed(1) + ' sigma, white ' + fmtPct(p.white) +
-          (S.grey ? '' : ', saturation ' + S.sat.toFixed(2) + ', colour fade ' + fmtNum(S.fade)) + ', noise reduction ' + (S.nr && nrOK ? 'on' : 'off')) +
+          (S.gray ? '' : ', saturation ' + S.sat.toFixed(2) + ', color fade ' + fmtNum(S.fade)) + ', noise reduction ' + (S.nr && nrOK ? 'on' : 'off')) +
         (ovOK ? ', overlays drawn' : ''),
       Source: 'Roman WFI mosaics from MAST',
     };
     const blob = await encodePNG(rgb, r.w, r.h, text);
-    const look = bands ? 'filters_' + bl.filter(B => B.on).map(B => B.m.id + B.chan).join('_') : L.id + '_' + S.mode + (S.grey ? '_lum' : '');
+    const look = bands ? 'filters_' + bl.filter(B => B.on).map(B => B.m.id + B.chan).join('_') : L.id + '_' + S.mode + (S.gray ? '_lum' : '');
     const name = META.stem + '_' + look + '_x' + r.x + '_y' + r.y + '_' + r.w + 'x' + r.h + '.png';
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
@@ -1316,7 +1316,7 @@ function restore() {
       S.p[m] = { black: num(p.black, 0, 40, D.black), white: num(p.white, 80, 99.9999, D.white), curve: num(p.curve, C.lo, C.hi, D.curve) };
       if (m === 'hdr') for (const k in HDR_RANGE) S.p.hdr[k] = num(p[k], ...HDR_RANGE[k], D[k]); }
     S.sat = num(d.S.sat, 0, 2, S.sat); S.fade = num(d.S.fade, FADE.lo, FADE.hi, S.fade);
-    for (const k of ['grey', 'nr', 'smooth', 'marker', 'furn']) if (typeof d.S[k] === 'boolean') S[k] = d.S[k];
+    for (const k of ['gray', 'nr', 'smooth', 'marker', 'furn']) if (typeof d.S[k] === 'boolean') S[k] = d.S[k];
     const mk = d.S.mk || {};
     if (typeof mk.color === 'string' && /^#[0-9a-f]{6}$/i.test(mk.color)) S.mk.color = mk.color.toLowerCase();
     if (typeof mk.name === 'boolean') S.mk.name = mk.name;
@@ -1370,7 +1370,7 @@ function restore() {
   buildPanel();
   if (!viewRestored) fitAll();
   syncAll(); bindStage(); updateReadout(); requestDraw();
-  loadLook(S.cur);                               // the colour mode on show (in Filters mode, for its mask)
+  loadLook(S.cur);                               // the color mode on show (in Filters mode, for its mask)
   if (S.look === 'bands') loadBands();
 })();
 </script>
